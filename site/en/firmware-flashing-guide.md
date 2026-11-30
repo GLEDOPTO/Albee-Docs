@@ -9,7 +9,7 @@ Two options: flash with the Flash Download Tool on a computer (no IDF environmen
 ### 1.1 Preparation
 
 1. Install the Flash Download Tool: <https://dl.espressif.com/public/flash_download_tool.zip>
-2. Have the firmware file ready: you **must use the merged full firmware** `Albee_all_<version>.bin` (the releases/ artifact). A standalone `Albee.bin` has no bootloader or partition table and cannot be flashed with this method
+2. Have the firmware file ready: you **must use the merged full firmware** `Albee_all_<version>.bin` (download it from the firmware [Releases](https://github.com/GLEDOPTO/Albee-Xiaozhi/releases) page). A standalone `Albee.bin` has no bootloader or partition table and cannot be flashed with this method
 3. Connect the robot to your computer with a Type-C cable and make sure it is powered on (long-press the power button for 3 seconds)
 
 > [!IMPORTANT]
@@ -35,7 +35,7 @@ Two options: flash with the Flash Download Tool on a computer (no IDF environmen
 
 1. Power the device on
 2. Connect the robot to your computer with a Type-C cable
-3. Open the flashing page in a browser and download the firmware
+3. Open the official online flashing page in a browser: <https://gledoptorobots.com/h-col-406.html>, then follow the page instructions to download the firmware and flash it
 
 ## 3. Errors and troubleshooting
 
@@ -58,4 +58,4 @@ Two options: flash with the Flash Download Tool on a computer (no IDF environmen
 
 ---
 
-**Last modified:** 2026-10-13
+**Last modified:** 2026-11-30

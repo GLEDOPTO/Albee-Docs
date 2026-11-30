@@ -6,7 +6,7 @@ This project is a derivative development based on the Xiaozhi AI chatbot; the cu
 
 > 🚀 **New user? Start here: [Device Activation Guide](device-activation.md)** — the complete walkthrough from unboxing to your first conversation.
 
-GLEDOPTO Robot Project URL: [Albee](https://github.com/GLEDOPTO/Albee)
+GLEDOPTO Robot project URL (firmware source): [Albee-Xiaozhi](https://github.com/GLEDOPTO/Albee-Xiaozhi) | Firmware downloads: [Releases](https://github.com/GLEDOPTO/Albee-Xiaozhi/releases)
 
 Xiaozhi Project URL: [XiaoZhi](https://github.com/78/xiaozhi-esp32)
 
@@ -148,7 +148,7 @@ We hope this project helps everyone understand AI hardware development and apply
 
 ---
 
-**Last modified:** 2026-11-24
+**Last modified:** 2026-11-30
 
 ---
 

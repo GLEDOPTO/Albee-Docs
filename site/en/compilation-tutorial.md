@@ -84,7 +84,18 @@ The recommended way is Espressif's official VSCode extension, which downloads an
 
 > Note for Windows: `robot_flash.sh` and `robot_bin.sh` in the repository are bash scripts and cannot run directly in PowerShell/CMD. For daily flashing, use the extension buttons or `idf.py flash`; to merge firmware, use `python scripts/release.py` (a cross-platform Python script); to organize the `firmware/` directory, run `robot_bin.sh` from Git Bash / WSL.
 
-## 3. Project Overview
+## 3. Getting the Source Code
+
+The firmware source is hosted on GitHub: **[GLEDOPTO/Albee-Xiaozhi](https://github.com/GLEDOPTO/Albee-Xiaozhi)**
+
+```bash
+git clone --recursive https://github.com/GLEDOPTO/Albee-Xiaozhi.git
+cd Albee-Xiaozhi
+```
+
+> `--recursive` is recommended so submodules are fetched too. Released firmware can be downloaded directly from [Releases](https://github.com/GLEDOPTO/Albee-Xiaozhi/releases) — no need to build it yourself.
+
+## 4. Project Overview
 
 | Path | Description |
 | ---------------------------------- | ------------------------------------------------------------ |
@@ -110,12 +121,12 @@ Partition table layout (`partitions/v3/16m.csv`):
 
 > The v2 partition table (`partitions/v2/16m.csv`, OTA slots of 0x3f0000 each and an 8 MB assets partition at 0x800000) is the legacy layout, kept for reference only; the current `sdkconfig` points to v3.
 
-## 4. Building
+## 5. Building
 
 The repository already ships a complete `sdkconfig` (target esp32s3, board gledopto-robot, Chinese language, and default assets are all configured), so you can build directly:
 
 ```bash
-cd /path/to/gledopto-robot
+cd /path/to/Albee-Xiaozhi
 idf.py build
 ```
 
@@ -150,7 +161,7 @@ Key artifacts after a successful build (all under `build/`):
 
 Common parameters: `-p` selects the serial port; `-b` sets the flashing baud rate (default 460800); `-j N` sets the number of parallel build jobs.
 
-## 5. Common Build Options (menuconfig)
+## 6. Common Build Options (menuconfig)
 
 ```bash
 idf.py menuconfig
@@ -177,7 +188,7 @@ The project-specific options are under the **Xiaozhi Assistant** menu (defined i
 
 After changing the configuration, just run `idf.py build` again. Deleting `sdkconfig` and rebuilding regenerates it from `sdkconfig.defaults` — **all current custom configuration will be lost**, so be careful before deleting it.
 
-## 6. Flashing
+## 7. Flashing
 
 ### Method 1: idf.py (recommended for daily development)
 
@@ -217,7 +228,7 @@ This script calls esptool directly (16 MB flash, DIO, 80 MHz). Flash addresses a
 
 If `generated_assets.bin` is missing, the script warns that "the device will boot without emojis" and asks for confirmation.
 
-## 7. Firmware Organizing and Merging
+## 8. Firmware Organizing and Merging
 
 | Tool | Purpose |
 | --------------------------- | ------------------------------------------------------------ |
@@ -243,17 +254,17 @@ python scripts/release.py gledopto-robot --name gledopto-robot # build only the 
 
 > Note: Board mode resets and appends configuration according to `config.json` (gledopto-robot variants append `CONFIG_USE_DEVICE_AEC=y`, `CONFIG_USE_AUDIO_CODEC_ENCODE_OPUS=y`, `CONFIG_WAKE_WORD_DISABLED=y`, `CONFIG_USE_AUDIO_PROCESSOR=n`), so the result may differ from your daily build artifacts after manually editing `sdkconfig`.
 
-## 8. FAQ
+## 9. FAQ
 
 - **First build stuck downloading components**: the component manager needs access to the ESP Component Registry; make sure the network is reachable. Dependencies are locked in `dependencies.lock`.
 - **Device shows no emojis**: the assets partition was not flashed. Re-flash with `idf.py flash` (which includes assets) or `./robot_flash.sh`.
 - **Firmware size close to the partition limit**: turn off `full emojis display` and use the `normal` emoji set.
 - **Serial port permission denied**: on Linux, add your user to the `dialout` group (`sudo usermod -aG dialout $USER`; on Arch-based distributions the group is `uucp`), then log out and log back in.
 - **Flashing reports the serial port is busy**: another program is occupying the port — close any running monitor (`Ctrl+]`), PuTTY, serial assistant, etc.
-- **Repeated `Connecting...` without success**: enter download mode manually — hold BOOT, short-press RESET, release BOOT, then retry flashing (see Section 6).
+- **Repeated `Connecting...` without success**: enter download mode manually — hold BOOT, short-press RESET, release BOOT, then retry flashing (see Section 7).
 - **Garbled text / no output in the serial monitor**: confirm the baud rate is 115200; the device supports both UART and USB-Serial-JTAG (`/dev/ttyACM0`) — try the other serial port.
 - **`idf.py` not found**: on Linux, the terminal has not activated the IDF environment — run `. ~/esp/esp-idf/export.sh` first; on Windows, open the pre-activated terminal via `Terminal → ESP-IDF Terminal`.
 
 ---
 
-**Last modified:** 2026-11-23
+**Last modified:** 2026-11-30

@@ -6,7 +6,7 @@
 
 > 🚀 **新用户从这里开始：[设备激活指南](./docs/设备激活指南.md)** —— 开箱到第一次对话的完整教程。
 
-格乐德（GLEDOPTO）机器人项目地址：[Albee](https://github.com/GLEDOPTO/Albee)
+格乐德（GLEDOPTO）机器人项目地址（固件源码）：[Albee-Xiaozhi](https://github.com/GLEDOPTO/Albee-Xiaozhi) ｜ 固件下载：[Releases](https://github.com/GLEDOPTO/Albee-Xiaozhi/releases)
 
 小智项目地址：[XiaoZhi](https://github.com/78/xiaozhi-esp32)
 
@@ -148,7 +148,7 @@
 
 ---
 
-**文档最新修改时间：** 2026-11-24
+**文档最新修改时间：** 2026-11-30
 
 ---
 
