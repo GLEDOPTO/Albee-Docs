@@ -229,7 +229,15 @@ def build_sidebar(src_file, out_file, anchors):
 
 
 def fix_cross_language(out_dir, other_dir, target_prefix):
-    """把指向另一语言文档的链接改为跨站跳转（压平后这些文件不在本目录）。"""
+    """把指向另一语言文档的链接改为跨站跳转（压平后这些文件不在本目录）。
+
+    必须写成 "<prefix>index.html#/页面 :ignore"：两种写法都会被 Docsify
+    路由器吞掉——"zh/#/页面" 的内层 "#/" 被当成本页锚点，拼成
+    "#/zh/?id=/页面"（404）；"zh/index.html#/页面" 若不加 ":ignore"，
+    linkCompiler 同样只取 "#/" 前的路径部分。加 ":ignore" 让 Docsify
+    不编译该链接，由浏览器解析成对另一语言 index.html 的真实跳转。
+    页面 URL 始终停在各自入口（英文 /Albee-Docs/、中文 /Albee-Docs/zh/），
+    相对路径解析正确。"""
     other_names = set(f for f in os.listdir(other_dir) if f.endswith(".md"))
     changed = 0
     for name in sorted(os.listdir(out_dir)):
@@ -245,7 +253,8 @@ def fix_cross_language(out_dir, other_dir, target_prefix):
                 query = ""
                 if "?" in target:
                     query = "?" + target.split("?", 1)[1]
-                return "](%s%s%s)" % (target_prefix, base[:-3], query)
+                return "](%sindex.html#/%s%s \":ignore\")" % (
+                    target_prefix, base[:-3], query)
             return m.group(0)
 
         new = LINK_RE.sub(sub, text)
@@ -274,8 +283,8 @@ def main():
 
     en_dir = os.path.join(ROOT, "site", "en")
     zh_dir = os.path.join(ROOT, "site", "zh")
-    n1 = fix_cross_language(en_dir, zh_dir, "zh/#/")
-    n2 = fix_cross_language(zh_dir, en_dir, "../#/")
+    n1 = fix_cross_language(en_dir, zh_dir, "zh/")
+    n2 = fix_cross_language(zh_dir, en_dir, "../")
     print("cross-language links fixed: en=%d zh=%d" % (n1, n2))
     print("total docs:", total)
 

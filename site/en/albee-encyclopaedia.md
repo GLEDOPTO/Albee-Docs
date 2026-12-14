@@ -2,7 +2,7 @@
 
 > One-stop index of all Albee desktop robot documentation. Every entry below links to a full document — click to jump.
 >
-> Language: English | 中文版：[../中文版本/Albee百科全书.md](zh/#/Albee百科全书)
+> Language: English | 中文版：[../中文版本/Albee百科全书.md](zh/index.html#/Albee百科全书 ":ignore")
 >
 > Project overview: [README.md](README.md)
 
